@@ -105,3 +105,6 @@ $('skyEcliptic').onclick=()=>{atlasEcliptic=!atlasEcliptic;$('skyEcliptic').text
 $('skyFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.stage').requestFullscreen()}catch(e){$('skyHint').textContent='Fullscreen unavailable: '+e.message}};
 
 $('skyLines').onclick=()=>{$('linesToggle').click();$('skyLines').textContent='Constellations: '+(showLines?'on':'off')};
+
+for(const [button,drawer] of [['observerToggle','observerDrawer'],['dataToggle','dataDrawer']]){$(button).onclick=()=>{const open=!$(drawer).classList.contains('drawerOpen');for(const [b,d] of [['observerToggle','observerDrawer'],['dataToggle','dataDrawer']]){$(d).classList.toggle('drawerOpen',d===drawer&&open);$(b).setAttribute('aria-expanded',String(d===drawer&&open))}}}
+$('viewFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('main').requestFullscreen()}catch(e){$('error').textContent=e.message}};
