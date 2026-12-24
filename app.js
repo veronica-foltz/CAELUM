@@ -103,3 +103,5 @@ loadAtlas().then(ok=>{atlasReady=ok;update()});
 $('skyGrid').onclick=()=>{atlasGrid=!atlasGrid;$('skyGrid').textContent='Grid: '+(atlasGrid?'on':'off');update()};
 $('skyEcliptic').onclick=()=>{atlasEcliptic=!atlasEcliptic;$('skyEcliptic').textContent='Ecliptic: '+(atlasEcliptic?'on':'off');update()};
 $('skyFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.querySelector('.stage').requestFullscreen()}catch(e){$('skyHint').textContent='Fullscreen unavailable: '+e.message}};
+
+$('skyLines').onclick=()=>{$('linesToggle').click();$('skyLines').textContent='Constellations: '+(showLines?'on':'off')};
